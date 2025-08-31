@@ -4,6 +4,8 @@ import { useState } from "react";
 
 const FormularioColores = () => {
 
+    const [listaColores, setListaColores] = useState([]);
+
     const [color, setColor] = useState('')
     const [colores, setColores] = useState([])
 
@@ -41,7 +43,7 @@ const FormularioColores = () => {
             </Form>
         </div>
 
-      <GridColores colores={colores} borrarColor={borrarColor}></GridColores>
+      <GridColores listaColores={listaColores} borrarColor={borrarColor} setListaColores={setListaColores}></GridColores>
     </seccion>
   );
 };
