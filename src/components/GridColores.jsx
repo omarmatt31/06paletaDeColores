@@ -5,7 +5,7 @@ import CardColor from './CardColor';
 import { useEffect } from 'react';
 import { leerColores } from '../helpers/queries';
 
-const GridColores = ({listaColores, borrarColor, setListaColores}) => {
+const GridColores = ({listaColores, setListaColores}) => {
     
     useEffect(()=>{
         obtenerColores()
@@ -26,7 +26,7 @@ const GridColores = ({listaColores, borrarColor, setListaColores}) => {
             <Container> 
                 <Row>
                     {
-                       listaColores.map((item)=> <CardColor key={item._id} color={item} borrarColor={borrarColor}></CardColor>)
+                       listaColores.map((item)=> <CardColor key={item._id} color={item} setListaColores={setListaColores}></CardColor>)
                     }
                 </Row>
             </Container>

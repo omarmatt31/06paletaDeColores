@@ -1,8 +1,21 @@
 import Button from 'react-bootstrap/Button';
 import Card from 'react-bootstrap/Card';
 import Col from 'react-bootstrap/Col';
+import { borrarColorPorId, leerColores } from '../helpers/queries';
 
-const CardColor = ({color, borrarColor}) => {
+const CardColor = ({color, setListaColores}) => {
+
+    const borrarColor = async () =>{
+        const respuesta = await borrarColorPorId(color._id)
+        if(respuesta.status === 200){
+            console.log('se elimino')
+            const respuestaColores = await leerColores();
+            const coloresActualizados = await respuestaColores.json()
+            setListaColores(coloresActualizados)
+        }else{
+            console.log('no se elimino')
+        }
+    }
 
     return (
         <Col xs={12} sm={6} md={4} lg={3} className='my-3'>
@@ -13,7 +26,7 @@ const CardColor = ({color, borrarColor}) => {
                         <Card.Text>
                         {color.codigoColor}
                             </Card.Text>
-                            <Button variant="outline-danger" onClick={()=> borrarColor(color)}>Borrar</Button>
+                            <Button variant="outline-danger" onClick={()=> borrarColor()}>Borrar</Button>
                     </div>
                 </Card.Body>
             </Card> 

@@ -34,13 +34,6 @@ const FormularioColores = () => {
         reset()
     }
 
-
-    const borrarColor= (color) =>{
-        const coloresFiltrados = colores.filter((item)=> item !== color)
-        //Actualizar tareas
-        setColores(coloresFiltrados)
-    }
-
   return (
     <seccion>
         <div className="bg-light opacity-75 p-4 rounded shadow-sm mb-4 text-center">
@@ -67,7 +60,7 @@ const FormularioColores = () => {
             </Form>
         </div>
 
-      <GridColores listaColores={listaColores} borrarColor={borrarColor} setListaColores={setListaColores}></GridColores>
+      <GridColores listaColores={listaColores} setListaColores={setListaColores}></GridColores>
     </seccion>
   );
 };
